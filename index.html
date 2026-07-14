@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHC Stop Code</title>
+    <style>
+        @font-face {
+            font-family: 'Segoe UI';
+            src: local('Segoe UI Light'), local('Segoe UI');
+            font-weight: 300;
+        }
+
+        body {
+            background-color: #0078d7;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 300;
+            margin: 0;
+            padding: 10vh 15vw;
+            overflow: hidden;
+            cursor: none;
+            /* Skryje kurzor pro autentičtější vzhled */
+            user-select: none;
+        }
+
+        .emoticon {
+            font-size: 130px;
+            margin-bottom: 25px;
+            margin-top: 0;
+            line-height: 1;
+        }
+
+        .main-message {
+            font-size: 36px;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .progress {
+            font-size: 36px;
+            margin-bottom: 60px;
+        }
+
+        .details-wrapper {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .qr-code {
+            width: 120px;
+            height: 120px;
+            margin-right: 25px;
+            background-color: transparent;
+            padding: 0;
+        }
+
+        .info-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 120px;
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        .info-text p {
+            margin: 0;
+        }
+
+        .small-text {
+            font-size: 15px;
+        }
+
+        /* Responzivní design pro menší obrazovky */
+        @media (max-width: 768px) {
+            body {
+                padding: 5vh 8vw;
+            }
+
+            .emoticon {
+                font-size: 80px;
+            }
+
+            .main-message,
+            .progress {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+
+            .progress {
+                margin-bottom: 40px;
+            }
+
+            .qr-code {
+                width: 90px;
+                height: 90px;
+                margin-right: 15px;
+            }
+
+            .info-text {
+                height: 90px;
+                font-size: 14px;
+            }
+
+            .small-text {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="emoticon">( ._.)</div>
+
+    <div class="main-message">
+        Tady nic není a proto je potřeba vás přesměrovat...</br>
+        Během chvíle budete automaticky přesměrovaní na tu správnou stránku.
+    </div>
+
+    <div class="progress">
+        <span id="percentage">0</span> % dokončeno
+    </div>
+
+    <div class="details-wrapper">
+        <img class="qr-code"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://phcservis.cz&color=ffffff&bgcolor=0078d7&margin=0"
+            alt="QR Code">
+
+        <div class="info-text">
+            <p>
+                Další informace o tomto problému a možných řešeních najdete na webu:<br>
+                https://phcservis.cz
+            </p>
+            <p class="small-text">
+                Pokud kontaktujete odbornou podporu, předejte jí tyto informace:<br>
+                Kód zastavení: PAGE_FAULT_IN_NONPAGED_AREA
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const percentageElement = document.getElementById("percentage");
+            let currentPercentage = 0;
+
+            function updateProgress() {
+                // Náhodné navýšení procent (o 1 až 15 %)
+                const increment = Math.floor(Math.random() * 15) + 1;
+                currentPercentage += increment;
+
+                if (currentPercentage >= 100) {
+                    currentPercentage = 100;
+                    percentageElement.textContent = currentPercentage;
+
+                    // Přesměrování po dosažení 100 % (s mírným zpožděním 1 vteřiny pro realističnost)
+                    setTimeout(() => {
+                        window.location.href = "https://phcservis.cz";
+                    }, 1000);
+                } else {
+                    percentageElement.textContent = currentPercentage;
+
+                    // Náhodné zpoždění další aktualizace (mezi 200 ms a 1800 ms)
+                    const nextTickDelay = Math.floor(Math.random() * 1600) + 200;
+                    setTimeout(updateProgress, nextTickDelay);
+                }
+            }
+
+            // Spuštění odpočítávání po krátké pauze (např. 1.5 vteřiny)
+            setTimeout(updateProgress, 1500);
+        });
+    </script>
+</body>
+
+</html>
